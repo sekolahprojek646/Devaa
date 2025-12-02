@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Penjualan Pulpen</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+        }
+        nav {
+            background-color: #e9ecef;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+        }
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #0056b3;
+        }
+        nav p {
+            margin: 10px 0 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none; /* Hidden by default, shown via JS */
+        }
+        section.active {
+            display: block;
+        }
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .jenis-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .jenis-item {
+            flex: 1 1 300px;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .jenis-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .produk-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+        .produk-item {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .produk-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .produk-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .harga {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .produk-item p {
+            margin: 10px 0;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+        @media (max-width: 768px) {
+            .jenis-container, .produk-container {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✒️ Toko Pulpen Online</h1>
+        <p>Tempat terbaik untuk membeli pulpen berkualitas tinggi dengan harga terjangkau!</p>
+    </header>
+
+    <nav>
+        <a href="#" onclick="showSection('sejarah')">Sejarah</a>
+        <a href="#" onclick="showSection('jenis')">Jenis Pulpen</a>
+        <a href="#" onclick="showSection('produk')">Produk</a>
+        <p>Contact Us: 0811177447 </p>
+    </nav>
+
+    <section id="sejarah" class="active">
+        <h2>Sejarah Pulpen</h2>
+        <p>Pulpen pertama kali ditemukan pada tahun 1884 oleh Lewis Waterman. Sejak itu, pulpen berevolusi dari pena bulu menjadi pena ballpoint modern yang kita kenal hari ini. Pulpen telah menjadi alat tulis penting dalam pendidikan, bisnis, dan kreativitas. Inovasi terus berkembang, dari tinta gel hingga pena elektronik.</p>
+        <p align="center"><img src="image/250px-Lewis_Edson_Waterman.jpg" alt="Lewis Waterman" width="250" height="322" /></p>
+    </section>
+
+    <section id="jenis">
+        <h2>Jenis-Jenis Pulpen</h2>
+        <div class="jenis-container">
+            <div class="jenis-item">
+                <h3>Ballpoint</h3>
+                <p>Pulpen dengan bola logam di ujungnya, cocok untuk tulisan cepat dan tahan lama. Ideal untuk penggunaan sehari-hari. ✍️</p>
+            </div>
+            <div class="jenis-item">
+                <h3>Gel Pen</h3>
+                <p>Menghasilkan tulisan halus dan berwarna-warni, ideal untuk seni dan catatan. Tinta gel memberikan efek glossy yang menarik. 🌈</p>
+            </div>
+            <div class="jenis-item">
+                <h3>Fountain Pen</h3>
+                <p>Pulpen klasik dengan tinta cair, memberikan tulisan elegan namun memerlukan perawatan. Cocok untuk penulis dan kolektor. 🖋️</p>
+            </div>
+            <div class="jenis-item">
+                <h3>Marker</h3>
+                <p>Pulpen permanen untuk penandaan, tahan air dan cocok untuk berbagai permukaan. Sering digunakan dalam seni dan industri. 🖊️</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk">
+        <h2>Produk Kami</h2>
+        <p>Klik pada produk untuk melihat detail lebih lanjut. Kami menawarkan berbagai pilihan pulpen berkualitas dengan harga terbaik!</p>
+        <div class="produk-container">
+            <div class="produk-item" onclick="openModal('Pulpen Gel Joyko JK-100 0.5 - Hitam (1 Lusin)', 'Rp 21.000', 'Pulpen gel dengan ujung 0.5mm, tinta hitam tahan lama, cocok untuk tulisan halus dan cepat kering.')">
+                <img src="image/fGpI7UWEdsCDH4ZfGN96PUbgOloV07RSKRRlw5ARWAPw.jpg" alt="Pulpen Gel Joyko JK-100">
+                <h3>Pulpen Gel Joyko JK-100 0.5 - Hitam (1 Lusin)</h3>
+                <p class="harga">Rp 21.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Easy Gel KENKO 1 Lusin', 'Rp 32.999', 'Pulpen gel mudah digunakan, tinta gel yang halus, tersedia dalam berbagai warna.')">
+                <img src="image/2dc8ece4d1808e9365bef99c60078cd1.jpg" alt="Pulpen Easy Gel KENKO">
+                <h3>Pulpen Easy Gel KENKO 1 Lusin</h3>
+                <p class="harga">Rp 32.999</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Gel Joyko GP-330 Big Fill Gel 0.5 - Hitam (1 Lusin)', 'Rp 14.000', 'Pulpen gel dengan kapasitas tinta besar, ujung 0.5mm, ekonomis dan tahan lama.')">
+                <img src="image/fGo4JFetycBlC6XfGzkPVn5hHAPIddSySyzik1SVKBw.jpg" alt="Pulpen Gel Joyko GP-330">
+                <h3>Pulpen Gel Joyko GP-330 Big Fill Gel 0.5 - Hitam (1 Lusin)</h3>
+                <p class="harga">Rp 14.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('[12 PCS] Pulpen Standard Boldliner Elite 1.0 MM Signature Pen - Hitam', 'Rp 165.000', 'Pulpen signature dengan ujung 1.0mm, tinta hitam bold, cocok untuk tanda tangan resmi.')">
+                <img src="image/f8f5d8b8db78433f99e1dd6c29c04eec~.jpeg" alt="Pulpen Standard Boldliner Elite">
+                <h3>[12 PCS] Pulpen Standard Boldliner Elite 1.0 MM Signature Pen - Hitam</h3>
+                <p class="harga">Rp 165.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Ballpoint Standard Pilot G2 - Biru (1 Pack)', 'Rp 180.000', 'Pulpen ballpoint premium dari Pilot, tinta biru halus, tahan lama dan nyaman digenggam.')">
+                <img src="image/download.jpg" alt="Pulpen Ballpoint Standard Pilot G2">
+                <h3>Pulpen Ballpoint Standard Pilot G2 - Biru (1 Pack)</h3>
+                <p class="harga">Rp 180.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Gel Warna-warni Stabilo Boss - 6 Warna', 'Rp 45.000', 'Pulpen gel dengan 6 warna cerah, cocok untuk highlight dan seni, tinta gel yang tidak mudah pudar.')">
+                <img src="image/brd-60517_stabilo-set-pulpen-warna-warni-stabilo-dua-sisi-6-warna-highlighter-pen_full04-795bd04c.jpg" alt="Pulpen Gel Warna-warni Stabilo Boss">
+                <h3>Pulpen Gel Warna-warni Stabilo Boss - 6 Warna</h3>
+                <p class="harga">Rp 45.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Fountain Pen Parker - Hitam', 'Rp 150.000', 'Pulpen fountain klasik dari Parker, tinta hitam cair, memberikan tulisan elegan dan smooth.')">
+                <img src="image/download (2).jpg" alt="Pulpen Fountain Pen Parker">
+                <h3>Pulpen Fountain Pen Parker - Hitam</h3>
+                <p class="harga">Rp 150.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Marker Permanent Sharpie - Hitam (1 Pack)', 'Rp 30.000', 'Marker permanen Sharpie, tinta hitam tahan air, cocok untuk berbagai permukaan keras.')">
+                <img src="image/download (3).jpg" alt="Pulpen Marker Permanent Sharpie">
+                <h3>Pulpen Marker Permanent Sharpie - Hitam (1 Pack)</h3>
+                <p class="harga">Rp 30.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Gel Premium Uni-ball Signo - Merah (1 Lusin)', 'Rp 50.000', 'Pulpen gel premium dari Uni-ball, tinta merah halus, cepat kering dan tahan lama.')">
+                <img src="image/download (4).jpg" alt="Pulpen Gel Premium Uni-ball Signo">
+                <h3>Pulpen Gel Premium Uni-ball Signo - Merah (1 Lusin)</h3>
+                <p class="harga">Rp 50.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Ballpoint Ekonomis Bic - Hitam (1 Lusin)', 'Rp 15.000', 'Pulpen ballpoint ekonomis dari Bic, tinta hitam standar, cocok untuk penggunaan sehari-hari.')">
+                <img src="image/download (5).jpg" alt="Pulpen Ballpoint Ekonomis Bic">
+                <h3>Pulpen Ballpoint Ekonomis Bic - Hitam (1 Lusin)</h3>
+                <p class="harga">Rp 15.000</p>
+            </div>
+            <!-- Produk tambahan -->
+            <div class="produk-item" onclick="openModal('Pulpen Rollerball Pilot G6 - Biru (1 Pack)', 'Rp 200.000', 'Pulpen rollerball dengan tinta cair, memberikan tulisan smooth dan elegan.')">
+                <img src="image/download.jpg" alt="Pulpen Rollerball Pilot G6">
+                <h3>Pulpen Rollerball Pilot G6 - Biru (1 Pack)</h3>
+                <p class="harga">Rp 200.000</p>
+            </div>
+            <div class="produk-item" onclick="openModal('Pulpen Highlighter Faber-Castell - 4 Warna', 'Rp 40.000', 'Highlighter dengan 4 warna, tinta transparan, cocok untuk menandai buku dan dokumen.')">
+                <img src="image/brd-60517_stabilo-set-pulpen-warna-warni-stabilo-dua-sisi-6-warna-highlighter-pen_full04-795bd04c.jpg" alt="Pulpen Highlighter Faber-Castell">
+                <h3>Pulpen Highlighter Faber-Castell - 4 Warna</h3>
+                <p class="harga">Rp 40.000</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal untuk detail produk -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalPrice" class="harga"></p>
+            <p id="modalDescription"></p>
+            <button onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+<footer>
+        <p>&copy; 2025 Toko Pulpen Online Deva. </p>
+        <p>Alamat: Metland Trandyogi Sierra RM 29 No 29| Telepon: 0811177447</p>
+</footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function openModal(title, price, description) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalPrice').textContent = price;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Tutup modal jika klik di luar
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
